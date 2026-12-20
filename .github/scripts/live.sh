@@ -25,6 +25,11 @@ for i in $(seq 1 40); do
 done
 
 echo "LIVE_VIEW_URL=${URL:-MISSING}"
+if [ -n "$URL" ] && [ -n "${GH_TOKEN:-}" ]; then
+  curl -s -X POST -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github+json" \
+    "https://api.github.com/repos/${GITHUB_REPOSITORY}/statuses/${GITHUB_SHA}" \
+    -d "{\"state\":\"success\",\"context\":\"live-emulator\",\"description\":\"Live view ready\",\"target_url\":\"${URL}\"}" > /dev/null || true
+fi
 {
   echo "## Live Android emulator"
   echo ""

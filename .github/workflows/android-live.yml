@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: read
+  statuses: write
 
 env:
   FLUTTER_VERSION: 3.50.1
@@ -36,6 +37,8 @@ jobs:
       - name: Stop Gradle daemons
         run: pkill -f GradleDaemon || true
       - name: Emulator live view
+        env:
+          GH_TOKEN: ${{ github.token }}
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
