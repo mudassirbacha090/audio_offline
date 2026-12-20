@@ -32,7 +32,7 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
       - name: Build debug APK
-        run: flutter build apk --debug --target-platform android-x64
+        run: flutter build apk --debug --target-platform android-x64 --android-skip-build-dependency-validation
       - name: Stop Gradle daemons
         run: pkill -f GradleDaemon || true
       - name: Emulator live view
